@@ -56,24 +56,52 @@ function pinjamBuku() {
         console.log("Buku tidak ditemukan!")
         return
     }
+    if (buku.dipinjam) {
+        console.log("Buku sudah dinpinjam!, cari buku yang lain")
+        return
+    }
 
     buku.dipinjam = true
     simpanData(data)
     console.log("Buku berhasil dipinjam")
 }
+
+//kembalikan buku
+function kembalikanBuku() {
+    const data = bacaData()
+
+    const id = prompt("Masukan ID buku: ")
+
+    const buku = data.find(b => b.id == id)
+
+    if (!buku) {
+        console.log("Buku tidak ditemukan!")
+        return
+    }
+
+    buku.dipinjam = false
+    simpanData(data)
+    console.log("Buku berhasil dikembalikan")
+}
+
 //menu
 while (true) {
     console.log("\n=== MENU ===")
     console.log("1. Tambah buku")
     console.log("2. Lihat buku")
     console.log("3. pinjam buku")
-    console.log("4. keluar")
+    console.log("4. kembalikan buku")
+    console.log("0. keluar")
 
     const pilih = prompt("Pilih: ")
 
     if (pilih === "1") tambahBuku()
     else if (pilih === "2") lihatBuku()
     else if (pilih === "3") pinjamBuku()
-    else if (pilih === "4") break
+    else if (pilih === "4") kembalikanBuku()
+    else if (pilih === "0") {
+        console.log("Terimakasih sudah berkujung!")
+        break
+    }
     else console.log("Pilihan salah!")
 }

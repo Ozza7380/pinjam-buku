@@ -2,6 +2,11 @@
   {
     "id": 1775882523093,
     "judul": "aa",
+    "dipinjam": false
+  },
+  {
+    "id": 1775882999244,
+    "judul": "novel laskar pelangi",
     "dipinjam": true
   }
 ]

@@ -1,0 +1,79 @@
+// important module
+const fs = require(`fs`)
+const prompt = require(`prompt-sync`)()
+// fungsi untuk baca file
+function bacaData() {
+    const data = fs.readFileSync(`buku.json`, `utf-8`)
+    return JSON.parse(data)
+}
+
+//fungsi simpan file
+function simpanData(data) {
+    fs.writeFileSync(`buku.json`, JSON.stringify(data, null, 2))
+}
+
+// tambah buku
+function tambahBuku() {
+    const data = bacaData()
+
+    const judul = prompt("Masukan judul buku: ")
+
+    const bukuBaru = {
+        id: Date.now(),
+        judul: judul,
+        dipinjam: false
+    }
+
+    data.push(bukuBaru)
+
+    simpanData(data)
+
+    console.log("Buku berhasil ditambahkan!")
+}
+
+//lihat buku
+function lihatBuku() {
+    const data =bacaData()
+
+    console.log("\nDaftar buku: ")
+
+    data.forEach(b => {
+        console.log(
+            `${b.id} - ${b.judul} (${b.dipinjam ? "Dipinjam" : "Tersedia"})`
+        )
+    });
+}
+
+//pinjam buku
+function pinjamBuku() {
+    const data = bacaData()
+
+    const id = prompt("Masukan ID buku: ")
+
+    const buku = data.find(b => b.id == id)
+
+    if (!buku) {
+        console.log("Buku tidak ditemukan!")
+        return
+    }
+
+    buku.dipinjam = true
+    simpanData(data)
+    console.log("Buku berhasil dipinjam")
+}
+//menu
+while (true) {
+    console.log("\n=== MENU ===")
+    console.log("1. Tambah buku")
+    console.log("2. Lihat buku")
+    console.log("3. pinjam buku")
+    console.log("4. keluar")
+
+    const pilih = prompt("Pilih: ")
+
+    if (pilih === "1") tambahBuku()
+    else if (pilih === "2") lihatBuku()
+    else if (pilih === "3") pinjamBuku()
+    else if (pilih === "4") break
+    else console.log("Pilihan salah!")
+}

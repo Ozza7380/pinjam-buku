@@ -7,6 +7,13 @@
   {
     "id": 1775882999244,
     "judul": "novel laskar pelangi",
-    "dipinjam": true
+    "dipinjam": true,
+    "peminjam": "R"
+  },
+  {
+    "peminjam": "",
+    "id": 1775883693774,
+    "judul": "buku",
+    "dipinjam": false
   }
 ]
